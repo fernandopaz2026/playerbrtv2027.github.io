@@ -1,0 +1,263 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Temas — todas as cores são variáveis para troca instantânea em Configurações
+   ========================================================================== */
+:root,
+[data-theme='graphite'] {
+  --c-bg: 5 7 12;
+  --c-bg2: 10 15 23;
+  --c-card: 14 21 32;
+  --c-tile: 22 32 46;
+  --c-line: 36 48 63;
+  --c-accent: 59 130 246; /* azul */
+  --c-accent-soft: 96 165 250;
+  --c-accent-dim: 30 64 120;
+  --c-second: 52 211 153; /* verde */
+  --c-text: 236 242 250;
+  --c-muted: 148 163 184;
+}
+
+[data-theme='deepblue'] {
+  --c-bg: 4 8 16;
+  --c-bg2: 8 15 28;
+  --c-card: 12 20 36;
+  --c-tile: 18 30 52;
+  --c-line: 32 48 76;
+  --c-accent: 56 189 248; /* ciano */
+  --c-accent-soft: 125 211 252;
+  --c-accent-dim: 12 74 110;
+  --c-second: 129 140 248; /* índigo */
+  --c-text: 236 244 255;
+  --c-muted: 148 163 184;
+}
+
+[data-theme='emerald'] {
+  --c-bg: 4 10 9;
+  --c-bg2: 8 18 16;
+  --c-card: 11 24 21;
+  --c-tile: 16 34 29;
+  --c-line: 30 54 47;
+  --c-accent: 52 211 153; /* esmeralda */
+  --c-accent-soft: 110 231 183;
+  --c-accent-dim: 6 78 59;
+  --c-second: 34 211 238;
+  --c-text: 232 250 243;
+  --c-muted: 148 176 166;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: rgb(var(--c-bg));
+    color: rgb(var(--c-text));
+    font-family: 'Inter', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow: hidden;
+  }
+
+  /* Fundo com brilho sutil — lembra painéis de Smart TV premium. */
+  #root::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(1200px 600px at 12% -10%, rgb(var(--c-accent) / 0.12), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgb(var(--c-second) / 0.08), transparent 55%);
+    z-index: 0;
+  }
+
+  ::selection {
+    background: rgb(var(--c-accent) / 0.35);
+  }
+
+  /* Barras de rolagem discretas */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--c-line)) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: rgb(var(--c-line));
+    border-radius: 999px;
+    border: 3px solid rgb(var(--c-bg));
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--c-accent-dim));
+  }
+
+  /* Foco visível: navegação por teclado/controle remoto */
+  :focus {
+    outline: none;
+  }
+  [data-nav]:focus-visible {
+    outline: none;
+  }
+  [data-nav]:focus-visible > .nav-shell,
+  [data-nav]:focus-visible.nav-card {
+    box-shadow:
+      0 0 0 2px rgb(var(--c-accent)),
+      0 18px 40px -18px rgb(var(--c-accent) / 0.65);
+    transform: translateY(-2px);
+  }
+
+  .reduce-motion *,
+  .reduce-motion *::before,
+  .reduce-motion *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@layer components {
+  /* Cartão base — superfície de vidro escuro */
+  .surface {
+    @apply bg-ink-800/90 border border-ink-600/70;
+  }
+
+  .surface-soft {
+    background: linear-gradient(160deg, rgb(var(--c-card) / 0.95), rgb(var(--c-bg2) / 0.85));
+    border: 1px solid rgb(var(--c-line) / 0.7);
+  }
+
+  .text-muted {
+    color: rgb(var(--c-muted));
+  }
+
+  .glass {
+    background: rgb(var(--c-bg2) / 0.72);
+    backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgb(var(--c-line) / 0.7);
+  }
+
+  .nav-card {
+    transition:
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .hscroll {
+    scroll-behavior: smooth;
+  }
+
+  /* Esqueleto de carregamento */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: rgb(var(--c-tile));
+  }
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.06), transparent);
+    animation: shimmer 1.6s infinite;
+  }
+
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Barra de progresso do player/histórico */
+  .range-accent {
+    appearance: none;
+    height: 4px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.18);
+    cursor: pointer;
+  }
+  .range-accent::-webkit-slider-thumb {
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: rgb(var(--c-accent));
+    box-shadow: 0 0 0 3px rgb(var(--c-accent) / 0.25);
+  }
+  .range-accent::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    border: none;
+    border-radius: 50%;
+    background: rgb(var(--c-accent));
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition;
+  }
+  .btn-primary {
+    background: rgb(var(--c-accent));
+    color: #04101f;
+    box-shadow: 0 10px 30px -12px rgb(var(--c-accent) / 0.8);
+  }
+  .btn-primary:hover {
+    background: rgb(var(--c-accent-soft));
+  }
+  .btn-ghost {
+    border: 1px solid rgb(var(--c-line));
+    color: rgb(var(--c-text));
+    background: rgb(var(--c-tile) / 0.5);
+  }
+  .btn-ghost:hover {
+    border-color: rgb(var(--c-accent) / 0.7);
+    background: rgb(var(--c-tile));
+  }
+  .btn-danger {
+    border: 1px solid rgb(255 85 102 / 0.4);
+    color: #ff8b97;
+    background: rgb(255 85 102 / 0.08);
+  }
+  .btn-danger:hover {
+    background: rgb(255 85 102 / 0.16);
+  }
+}
+
+/* Cursor some quando o usuário está navegando por teclado */
+body.hide-cursor,
+body.hide-cursor * {
+  cursor: none !important;
+}
