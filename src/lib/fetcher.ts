@@ -133,7 +133,7 @@ export async function fetchBytes(
   options: { settings?: Pick<Settings, 'proxyEnabled' | 'proxyUrl'>; timeoutMs?: number } = {},
 ): Promise<Uint8Array> {
   const safeUrl = upgradeToHttps(url)
-  const target = settings ? viaProxy(safeUrl, settings) : safeUrl
+  const target = options.settings ? viaProxy(safeUrl, options.settings) : safeUrl
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), options.timeoutMs ?? TIMEOUT_MS)
   let response: Response

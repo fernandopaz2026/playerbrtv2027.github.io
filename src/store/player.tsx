@@ -35,7 +35,7 @@ import { createPortal } from 'react-dom'
 import type { MediaItem } from '../types'
 import { formatDuration } from '../lib/format'
 import { describeMediaError, episodeToMedia, isHlsUrl } from '../lib/streams'
-import { upgradeToHttps } from '../lib/net
+import { upgradeToHttps } from '../lib/net'
 import { useLibrary } from '../store/library'
 import { useT } from '../i18n/useT'
 import { IconButton } from '../components/ui/IconButton'
