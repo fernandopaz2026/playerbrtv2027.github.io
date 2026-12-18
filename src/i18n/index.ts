@@ -219,6 +219,9 @@ const ptBR = {
   'settings.proxyDesc':
     'Alguns provedores bloqueiam o navegador por CORS. Se você iniciar o proxy local incluído no projeto (PROXY.bat), o app pode buscar listas e EPG por ele. O proxy só escuta em 127.0.0.1.',
   'settings.proxyUrl': 'Endereço do proxy',
+  'settings.proxyStreams': 'Usar o proxy também nos canais e filmes (reprodução)',
+  'settings.proxyStreamsDesc':
+    'Faz o vídeo (canal ao vivo, filme, episódio) passar pelo proxy local. Ligue quando o canal fica carregando sem parar (bloqueio de CORS ou servidor http). Só vale com o proxy ligado acima.',
   'settings.proxyCheck': 'Testar proxy',
   'settings.proxyOk': 'Proxy respondendo em {{url}}',
   'settings.proxyFail': 'Proxy não respondeu. Rode o PROXY.bat e tente novamente.',
@@ -528,6 +531,9 @@ const en: Record<TKey, string> = {
   'settings.proxyDesc':
     'Some providers block browsers via CORS. If you start the project’s local proxy (PROXY.bat), the app can fetch lists and EPG through it. The proxy only listens on 127.0.0.1.',
   'settings.proxyUrl': 'Proxy address',
+  'settings.proxyStreams': 'Also use the proxy for channels and movies (playback)',
+  'settings.proxyStreamsDesc':
+    'Sends the video (live channel, movie, episode) through the local proxy. Turn it on when a channel keeps loading forever (CORS block or plain-http server). Only applies when the proxy above is on.',
   'settings.proxyCheck': 'Test proxy',
   'settings.proxyOk': 'Proxy responding at {{url}}',
   'settings.proxyFail': 'Proxy did not respond. Run PROXY.bat and try again.',
@@ -834,6 +840,9 @@ const es: Record<TKey, string> = {
   'settings.proxyDesc':
     'Algunos proveedores bloquean el navegador por CORS. Si inicias el proxy local incluido (PROXY.bat), la app puede pedir listas y EPG a través de él. El proxy solo escucha en 127.0.0.1.',
   'settings.proxyUrl': 'Dirección del proxy',
+  'settings.proxyStreams': 'Usar el proxy también en canales y películas (reproducción)',
+  'settings.proxyStreamsDesc':
+    'Envía el video (canal en vivo, película, episodio) por el proxy local. Actívalo cuando un canal se queda cargando sin parar (bloqueo CORS o servidor http). Solo vale con el proxy de arriba activado.',
   'settings.proxyCheck': 'Probar proxy',
   'settings.proxyOk': 'Proxy respondiendo en {{url}}',
   'settings.proxyFail': 'El proxy no respondió. Ejecuta PROXY.bat y vuelve a intentarlo.',

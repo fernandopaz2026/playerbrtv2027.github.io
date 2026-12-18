@@ -217,6 +217,8 @@ export interface Settings {
   /** Proxy local opcional (somente se o usuário iniciar server/proxy.mjs). */
   proxyEnabled: boolean
   proxyUrl: string
+  /** Com o proxy ligado, também reproduz canais/filmes por ele (evita CORS e conteúdo misto no próprio stream). */
+  proxyStreams: boolean
   /** Horas entre atualizações automáticas de EPG (0 = manual). */
   epgRefreshHours: number
   defaultPlaylistId?: string

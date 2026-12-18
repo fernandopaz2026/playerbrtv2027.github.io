@@ -346,6 +346,12 @@ export function SettingsPage() {
             checked={settings.proxyEnabled}
             onChange={(value) => void updateSettings({ proxyEnabled: value })}
           />
+          <Toggle
+            label={t('settings.proxyStreams')}
+            description={t('settings.proxyStreamsDesc')}
+            checked={settings.proxyStreams}
+            onChange={(value) => void updateSettings({ proxyStreams: value })}
+          />
           <div className="flex flex-wrap items-end gap-2 py-2">
             <div className="min-w-[200px] flex-1">
               <Field label={t('settings.proxyUrl')}>

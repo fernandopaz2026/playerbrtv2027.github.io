@@ -36,6 +36,7 @@ import type { MediaItem } from '../types'
 import { formatDuration } from '../lib/format'
 import { describeMediaError, episodeToMedia, isHlsUrl } from '../lib/streams'
 import { upgradeToHttps } from '../lib/net'
+import { shouldProxyStreams, viaProxy } from '../lib/fetcher'
 import { useLibrary } from '../store/library'
 import { useT } from '../i18n/useT'
 import { IconButton } from '../components/ui/IconButton'
@@ -203,9 +204,14 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       setError(null)
       setLoading(true)
 
-      const url = upgradeToHttps(media.streamUrl)
+      // Com o proxy ligado (e "proxy nos canais" marcado), o stream passa pelo proxy local: ele resolve CORS e
+      // conteúdo misto e reescreve os segmentos HLS. Sem proxy, mantém o comportamento anterior (tenta HTTPS
+      // quando a página é HTTPS). O tipo (HLS ou não) é decidido pelo endereço ORIGINAL, não pelo endereço do proxy.
+      const original = media.streamUrl
+      const url = shouldProxyStreams(settings) ? viaProxy(original, settings) : upgradeToHttps(original)
+      const hlsStream = isHlsUrl(original)
       const nativeHls = video.canPlayType('application/vnd.apple.mpegurl') !== ''
-      const shouldUseNative = isHlsUrl(url) && (settings.preferNativeHls || !Hls.isSupported()) && nativeHls
+      const shouldUseNative = hlsStream && (settings.preferNativeHls || !Hls.isSupported()) && nativeHls
 
       const onLoaded = () => {
         setLoading(false)
@@ -236,7 +242,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
         })
       }
 
-      if (isHlsUrl(url) && !shouldUseNative && Hls.isSupported()) {
+      if (hlsStream && !shouldUseNative && Hls.isSupported()) {
         const hls = new Hls({
           enableWorker: true,
           lowLatencyMode: false,
@@ -318,7 +324,8 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
         )
       }
     },
-    [settings.preferNativeHls, teardown],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [settings.preferNativeHls, settings.proxyEnabled, settings.proxyStreams, settings.proxyUrl, teardown],
   )
 
   const play = useCallback<PlayerContextValue['play']>(

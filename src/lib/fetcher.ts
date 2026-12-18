@@ -53,6 +53,14 @@ export function viaProxy(url: string, settings: Pick<Settings, 'proxyEnabled' | 
   return `${base}/?url=${encodeURIComponent(url)}`
 }
 
+/**
+ * O stream (canal/filme/episódio) também deve passar pelo proxy?
+ * Só quando o proxy está ligado E a opção "usar o proxy também nos canais" está marcada.
+ */
+export function shouldProxyStreams(settings: Pick<Settings, 'proxyEnabled' | 'proxyStreams'>): boolean {
+  return settings.proxyEnabled && settings.proxyStreams !== false
+}
+
 const TIMEOUT_MS = 60_000
 
 /**

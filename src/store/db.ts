@@ -68,6 +68,7 @@ export const DEFAULT_SETTINGS: Settings = {
   parentalEnabled: false,
   proxyEnabled: false,
   proxyUrl: 'http://127.0.0.1:8787',
+  proxyStreams: true,
   epgRefreshHours: 0,
   reduceMotion: false,
   showKeyHints: true,
